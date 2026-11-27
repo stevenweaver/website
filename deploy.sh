@@ -58,12 +58,15 @@ fi
 echo -e "${GREEN}CV build completed successfully${NC}"
 
 # Deploy to NearlyFreeSpeech.Net
+# /japan-2026-* is the trip site mirror, uploaded separately from
+# ~/Programming/_personal/japan-2026/site/mirror.sh; the exclude keeps --delete from removing it.
 echo -e "${BLUE}Deploying to ${REMOTE_HOST}...${NC}"
 
 rsync -avz --delete -e "$RSYNC_SSH" \
     --exclude='.git' \
     --exclude='node_modules' \
     --exclude='.DS_Store' \
+    --exclude='/japan-2026-*' \
     "$BUILD_DIR/" \
     "${REMOTE_USER}@${REMOTE_HOST}:${REMOTE_PATH}"
 

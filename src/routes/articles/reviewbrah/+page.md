@@ -11,6 +11,9 @@
   let souredEl = $state();
 
   const ratings = [
+    {item:"Sweet Heat Smokehouse Pizza",restaurant:"Domino's",cost:"$26",rating:"2",date:"2026-11-18",vid:"2o3zOeL59Xc"},
+    {item:"Cheesy Garlic Pizza",restaurant:"Little Caesars",cost:"$8.44",rating:"8.7",date:"2026-11-10",vid:"oDapGzKZC0Y"},
+    {item:"McRib 2026",restaurant:"McDonald's",cost:"$7.20",rating:"5",date:"2026-11-02",vid:"udaqMIcZATI"},
     {item:"Cheesy Bites Pizza",restaurant:"Pizza Hut",cost:"$14.99",rating:"7.4",date:"2026-10-24",vid:"zp7IdETkIs4"},
     {item:"Steak Double Dipping Burritos",restaurant:"Taco Bell",cost:"$6",rating:"0.2",date:"2026-10-17",vid:"4qe2eqk3dik"},
     {item:"Game Day Pretzel Burger",restaurant:"Burger King",cost:"$11",rating:"8.2",date:"2026-10-09",vid:"PSTVgJ9xTQg"},
@@ -1057,7 +1060,7 @@
 
 After ReviewBrah asked in a May 2026 video whether fast food is [_"nearing the end"_](https://www.youtube.com/watch?v=-Pb2ythhd9E), I recorded {plotData.length} of his reviews dating back to 2017. The mean rating has fallen only modestly over that span, while the year-over-year standard deviation has roughly doubled, which is the primary driver of the decline.
 
-<p class="rating-count">{plotData.length} ratings analyzed · Published Oct 2025 · Updated Oct 2026</p>
+<p class="rating-count">{plotData.length} ratings analyzed · Published Oct 2025 · Updated Nov 2026</p>
 
 ## Ratings Over Time
 
