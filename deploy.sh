@@ -43,10 +43,8 @@ fi
 
 echo -e "${GREEN}Build completed successfully${NC}"
 
-# Build the CV before deploying anything. The main sync below uses --delete
-# against /home/public, which removes /home/public/cv; building here (before that
-# sync) means a broken CV build aborts the deploy instead of leaving the live CV
-# deleted.
+# Build the CV before deploying anything, so a broken CV build aborts the deploy
+# before any files on the server change.
 echo -e "${BLUE}Building CV...${NC}"
 (cd ../cv && yarn build)
 
@@ -67,14 +65,17 @@ rsync -avz --delete -e "$RSYNC_SSH" \
     --exclude='node_modules' \
     --exclude='.DS_Store' \
     --exclude='/japan-2026-*' \
+    --exclude='/cv/' \
     "$BUILD_DIR/" \
     "${REMOTE_USER}@${REMOTE_HOST}:${REMOTE_PATH}"
 
 echo -e "${GREEN}Site deployment completed successfully${NC}"
 
-# Deploy the CV into /home/public/cv. Must run AFTER the main sync above, which
-# deletes /home/public/cv via --delete; this step restores it.
+# Deploy the CV into /home/public/cv, which the main sync above excludes. macOS
+# openrsync has no --mkpath and won't create a missing target, so make it first.
 echo -e "${BLUE}Deploying CV to ${REMOTE_HOST}...${NC}"
+
+sshpass -e ssh "${REMOTE_USER}@${REMOTE_HOST}" "mkdir -p /home/public/cv"
 
 rsync -avz --delete -e "$RSYNC_SSH" \
     --exclude='.DS_Store' \
